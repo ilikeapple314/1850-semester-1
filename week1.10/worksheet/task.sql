@@ -14,7 +14,7 @@ FROM trips t JOIN members m
 ON t.member_id = m.member_id
 GROUP BY m.first_name,m.last_name
 HAVING TripNum>10
-ORDER BY TripNum,m.last_name DESC;
+ORDER BY TripNum DESC,m.last_name ASC;
 
 
 
@@ -31,10 +31,21 @@ ORDER BY t.duration_mins DESC;
 -- W4
 
 
-SELECT s.name,COUNT(SELECT trips WHERE t.start_time LIKE "2026-11%") AS novTrips
+
+SELECT s.name,COUNT(*) AS novTrips
 FROM trips t JOIN stations s
 ON t.start_station = s.station_id
-ORDER BY novTrips,s.name DESC;
+WHERE t.start_time LIKE '2026-11%'
+GROUP BY s.name
+ORDER BY novTrips DESC,s.name ASC;
 
 
 -- W5
+
+
+SELECT m.last_name,ROUND(SUM(t.cost),2) AS totalCost
+FROM trips t JOIN members m 
+ON t.member_id = m.member_id
+GROUP BY m.last_name
+HAVING totalCost>50
+ORDER BY totalCost DESC;

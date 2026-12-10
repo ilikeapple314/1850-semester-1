@@ -22,3 +22,10 @@ PRAGMA foreign_keys = ON;
 
 -- Write your own below, test them out, then put them in your python!
 
+SELECT r.name, COUNT(o.order_id) AS numOrders
+FROM restaurants r JOIN orders o
+ON r.restaurant_id = o.restaurant_id
+GROUP BY r.name
+ORDER BY numOrders DESC
+LIMIT 5;
+

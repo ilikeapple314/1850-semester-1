@@ -1,4 +1,5 @@
-"""Operations: keeping orders moving between restaurants, drivers and customers.
+"""
+Operations: keeping orders moving between restaurants, drivers and customers.
 
 Main tables: orders, restaurants, drivers, menu_items.
 """
@@ -8,10 +9,11 @@ from db import ask_int
 
 
 def restaurants_with_no_orders(conn):
-    """List every restaurant that has never received an order.
+    """
+    List every restaurant that has never received an order.
 
     Shows each restaurant's ID and name, sorted by name. If there are none,
-    says so instead of printing an empty list.
+    say so instead of printing an empty list.
 
     FINISHED: use this as a model for the others.
     """
@@ -38,7 +40,23 @@ def busiest_restaurants(conn):
 
     Shows each restaurant's name and number of orders, busiest first.
     """
-    print("Not written yet.")
+    query = """
+            SELECT r.name, COUNT(o.order_id) AS numOrders
+            FROM restaurants r JOIN orders o
+            ON r.restaurant_id = o.restaurant_id
+            GROUP BY r.name
+            ORDER BY numOrders DESC
+            LIMIT 5;
+    """
+    rows = conn.execute(query).fetchall()
+    
+    if not rows:
+        print("No restruants have any orders :(")
+        return
+    
+    print(f"Top 5 most ordered from restruants.")
+    for name, numOrders in rows:
+        print(f"  {name:>4}  {numOrders}") # :>4 is a formatter which makes sure the id is always padded to 4 wide - useful for displaying IDs :)
 
 
 def orders_waiting_for_a_driver(conn):
