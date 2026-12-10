@@ -37,6 +37,7 @@ FROM trips t JOIN stations s
 ON t.start_station = s.station_id
 WHERE t.start_time LIKE '2026-11%'
 GROUP BY s.name
+HAVING novTrips>5
 ORDER BY novTrips DESC,s.name ASC;
 
 
@@ -46,6 +47,6 @@ ORDER BY novTrips DESC,s.name ASC;
 SELECT m.last_name,ROUND(SUM(t.cost),2) AS totalCost
 FROM trips t JOIN members m 
 ON t.member_id = m.member_id
-GROUP BY m.last_name
+GROUP BY t.member_id
 HAVING totalCost>50
 ORDER BY totalCost DESC;
